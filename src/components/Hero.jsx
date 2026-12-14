@@ -14,7 +14,7 @@ export default function Hero({ onWallet }) {
   return (
     <section className="mb-10">
       <div>
-        <h1 className="max-w-xl font-sans text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+        <h1 className="max-w-xl font-sans text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
           Learn what you need.
           <span className="mt-1 block">Teach what you know.</span>
         </h1>
@@ -29,7 +29,7 @@ export default function Hero({ onWallet }) {
             View Credit Wallet
           </button>
         </div>
-        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
           {stats.map(([value, label]) => (
             <div key={label}>
               <dt className="font-sans text-2xl font-extrabold text-white">{value}</dt>

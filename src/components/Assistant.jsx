@@ -70,7 +70,7 @@ export default function Assistant({ open, onOpenChange, seed, prompt, onApply })
   }, [seed]);
 
   return (
-    <div className="fixed bottom-6 right-4 z-40 flex flex-col items-end">
+    <div className="fixed bottom-4 right-3 z-40 flex flex-col items-end sm:bottom-6 sm:right-4">
       {open && (
         <section
           className="mb-3 flex h-[min(32rem,70vh)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl"
@@ -146,13 +146,13 @@ export default function Assistant({ open, onOpenChange, seed, prompt, onApply })
       )}
       <button
         type="button"
-        className="flex items-center gap-2 rounded-full bg-ink py-1.5 pl-1.5 pr-4 text-white shadow-card ring-4 ring-white/70"
+        className="flex items-center gap-2 rounded-full bg-ink p-1.5 text-white shadow-card ring-4 ring-white/70 sm:py-1.5 sm:pl-1.5 sm:pr-4"
         aria-expanded={open}
         aria-label={open ? "Hide Aura" : "Open Aura"}
         onClick={() => onOpenChange(!open)}
       >
-        <AuraOrb className="h-10 w-10" />
-        <span className="text-sm font-semibold tracking-wide">Aura</span>
+        <AuraOrb className="h-11 w-11 sm:h-10 sm:w-10" />
+        <span className="hidden text-sm font-semibold tracking-wide sm:inline">Aura</span>
       </button>
     </div>
   );

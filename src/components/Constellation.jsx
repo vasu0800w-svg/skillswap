@@ -14,18 +14,20 @@ export default function Constellation() {
     let nodes = [];
     let width = 0;
     let height = 0;
+    let compact = false;
     let mouse = { x: 0, y: 0 };
     let raf = 0;
 
     const layout = () => {
       width = window.innerWidth;
       height = window.innerHeight;
+      compact = width < 768;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, width) * dpr;
       canvas.height = Math.max(1, height) * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(260, Math.floor((width * height) / 7000));
+      const count = compact ? 70 : Math.min(260, Math.floor((width * height) / 7000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -36,14 +38,14 @@ export default function Constellation() {
       }));
 
       nodes = LABELS.map((label, index) => ({
-        label,
+        label: compact ? "" : label,
         x: width * (0.08 + ((index * 0.17) % 0.84)),
         y: height * (0.12 + ((index * 0.23) % 0.72)),
         phase: index * 0.9,
         vx: (index % 2 === 0 ? 1 : -1) * (0.08 + (index % 3) * 0.04),
         vy: (index % 3 === 0 ? 1 : -1) * (0.06 + (index % 2) * 0.04),
       }));
-      for (let index = 0; index < 36; index += 1) {
+      for (let index = 0; index < (compact ? 8 : 36); index += 1) {
         const angle = index * 1.17;
         nodes.push({
           label: "",
@@ -115,7 +117,7 @@ export default function Constellation() {
           const dx = points[i].x - points[j].x;
           const dy = points[i].y - points[j].y;
           const distance = Math.hypot(dx, dy);
-          if (distance > 150) continue;
+          if (distance > (compact ? 96 : 150)) continue;
           ctx.strokeStyle = `rgba(210,210,210,${(1 - distance / 150) * 0.32})`;
           ctx.beginPath();
           ctx.moveTo(points[i].x, points[i].y);

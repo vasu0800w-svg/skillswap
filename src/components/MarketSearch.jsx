@@ -45,7 +45,7 @@ export default function MarketSearch({
     <div ref={rootRef} className="border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-3 py-2.5 sm:px-4 lg:px-6">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-          <div className="flex min-w-0 flex-1 items-stretch overflow-hidden rounded-xl bg-white text-ink focus-within:ring-2 focus-within:ring-white/30">
+          <div className="flex min-w-0 flex-1 flex-col items-stretch overflow-hidden rounded-xl bg-white text-ink focus-within:ring-2 focus-within:ring-white/30 sm:flex-row">
             <input
               className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-stone-400"
               value={query}
@@ -59,7 +59,7 @@ export default function MarketSearch({
             <select
               id="category-select"
               aria-label="Category"
-              className="max-w-[46%] shrink-0 border-l border-stone-200 bg-stone-50 px-2 text-sm font-medium text-ink outline-none sm:max-w-none sm:px-3"
+              className="border-t border-stone-200 bg-stone-50 px-3 py-2 text-sm font-medium text-ink outline-none sm:max-w-none sm:shrink-0 sm:border-l sm:border-t-0 sm:px-3 sm:py-0"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
             >

@@ -73,7 +73,7 @@ function Shell() {
             : null
         }
       />
-      <div className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-6">
+      <div className="mx-auto w-full max-w-[1400px] flex-1 overflow-x-clip px-4 pb-24 pt-6 sm:pb-6 lg:px-6">
         <main className="min-w-0">
           {tab === "market" && (
             <>

@@ -159,7 +159,8 @@ export default function Header({ tab, onTab, search }) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-black/70 text-white backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 lg:px-6">
+        <div className="mx-auto max-w-[1400px] px-3 py-2.5 sm:px-4 lg:px-6">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 xl:flex-nowrap">
           <div className="flex shrink-0 items-center gap-2">
             <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#f5f5f5] text-[#111111]">
               <SwapMark />
@@ -172,7 +173,7 @@ export default function Header({ tab, onTab, search }) {
 
           <p
             data-testid="roll-number"
-            className="min-w-0 max-w-[46vw] shrink truncate rounded-full border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm xl:max-w-none xl:shrink-0"
+            className="order-last w-full truncate rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white sm:text-sm xl:order-none xl:w-auto xl:max-w-none xl:shrink-0 xl:bg-white/5"
           >
             Roll No: 2601010055 | Vedant Thakur
           </p>
@@ -206,6 +207,7 @@ export default function Header({ tab, onTab, search }) {
               </svg>
             </button>
           </div>
+        </div>
         </div>
         {search && <MarketSearch {...search} />}
       </header>
