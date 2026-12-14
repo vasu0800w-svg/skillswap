@@ -212,8 +212,8 @@ export default function Header({ tab, onTab, search }) {
 
       {menuOpen && (
         <div className="fixed inset-0 z-50 xl:hidden">
-          <button type="button" className="absolute inset-0 bg-ink/50" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
-          <aside className="absolute left-0 top-0 flex h-full w-72 flex-col bg-paper p-4 shadow-2xl">
+          <button type="button" className="absolute inset-0 bg-black/75" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+          <aside className="absolute left-0 top-0 flex h-full w-72 flex-col border-r border-white/25 bg-[#1c1c1c] p-4 shadow-[0_0_40px_rgba(255,255,255,0.12)]">
             <div className="mb-4 flex items-center justify-between">
               <p className="font-display text-lg tracking-[0.14em]">SKILLSWAP</p>
               <button type="button" onClick={() => setMenuOpen(false)} className="rounded-full px-3 py-1 text-sm text-stone-500" aria-label="Close">
